@@ -9,7 +9,7 @@ An N-body gravity simulation that runs in the browser and as an Android app. The
 | Where | What |
 |-------|------|
 | **[jwkunz.github.io/Gravitated](https://jwkunz.github.io/Gravitated/)** | The web app, always the latest `main` (deployed by GitHub Pages) |
-| **[Releases](https://github.com/jwkunz/Gravitated/releases)** | `gravitated-vX.Y.Z.html`, a single file you can save and open locally, and `gravitated-vX.Y.Z-debug.apk`, the Android app |
+| **[Releases](https://github.com/jwkunz/Gravitated/releases)** | `gravitated-vX.Y.Z.html`, a single file you can save and open locally, and `gravitated-vX.Y.Z.apk`, the Android app |
 
 ## Features
 
@@ -55,11 +55,11 @@ cd Android
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The APK is a debug build; a Play Store upload would need a signed release build, which is not set up here.
+CI signs the release APK with the key in the repository's `RELEASE_*` secrets. A local `assembleRelease` without them produces an unsigned APK.
 
 ## Continuous integration
 
-- **`ci.yml`** runs on pushes to `main`, tags and pull requests: checks `VERSION` (and that it matches a release tag), checks the page is one self-contained file, and builds the debug APK.
+- **`ci.yml`** runs on pushes to `main`, tags and pull requests: checks `VERSION` (and that it matches a release tag), checks the page is one self-contained file, and builds the release APK.
 - **On a `v*` tag** it also publishes a GitHub release containing the HTML file and the APK.
 - **`pages.yml`** deploys the page to GitHub Pages on every push to `main`.
 
